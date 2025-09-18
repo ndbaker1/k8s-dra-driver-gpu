@@ -1,3 +1,5 @@
+//go:build mock
+
 /*
  * Copyright (c) 2022-2023, NVIDIA CORPORATION.  All rights reserved.
  *
@@ -25,7 +27,7 @@ import (
 
 type cdiMockHandler struct{}
 
-func NewCDIMockHandler(opts ...cdiOption) (CDIHandler, error) {
+func NewCDIHandler(opts ...cdiOption) (CDIHandler, error) {
 	return &cdiMockHandler{}, nil
 }
 
@@ -42,7 +44,6 @@ func (cdi *cdiMockHandler) DeleteClaimSpecFile(claimUID string) error {
 }
 
 func (cdi *cdiMockHandler) GetStandardDevice(device *AllocatableDevice) string {
-	// never gets any device
 	return ""
 }
 

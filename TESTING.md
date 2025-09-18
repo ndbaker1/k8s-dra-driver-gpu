@@ -1,3 +1,5 @@
+## Building Images
+
 ```bash
 export REGISTRY=
 export VERSION=dev
@@ -13,4 +15,17 @@ helm upgrade -i --create-namespace --namespace nvidia nvidia-dra-driver-gpu depl
 
 kubectl rollout restart daemonset -n nvidia nvidia-dra-driver-gpu-kubelet-plugin
 kubectl rollout restart deployment -n nvidia nvidia-dra-driver-gpu-controller
+```
+
+### Monitoring
+
+```
+kubectl -n nvidia log -l nvidia-dra-driver-gpu-component=kubelet-plugin -f
+kubectl -n nvidia log -l nvidia-dra-driver-gpu-component=controller -f
+
+kubectl -n nvidia get pods -w -l nvidia-dra-driver-gpu-component=controller
+
+kubectl get computedomains -A
+kubectl get resourceslices -A
+kubectl get resourceclaims -A
 ```

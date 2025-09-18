@@ -1,0 +1,11 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: testbed-fake-gpus
+  region: us-west-2
+
+nodeGroups:
+  - name: mock-nodes
+    instanceType: t3.medium
+    desiredCapacity: 18

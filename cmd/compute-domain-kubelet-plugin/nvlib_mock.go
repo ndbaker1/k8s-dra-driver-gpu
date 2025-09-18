@@ -1,3 +1,5 @@
+//go:build mock
+
 /*
  * Copyright (c) 2021, NVIDIA CORPORATION.  All rights reserved.
  *
@@ -21,9 +23,7 @@ import (
 	"github.com/NVIDIA/go-nvml/pkg/nvml"
 )
 
-func newMockDeviceLib(driverRoot root) (*deviceLib, error) {
-	// We construct an NVML library specifying the path to libnvidia-ml.so.1
-	// explicitly so that we don't have to rely on the library path.
+func newDeviceLib(driverRoot root) (*deviceLib, error) {
 	nvmllib := &mockNvmlLib{}
 	d := deviceLib{
 		Interface:         nvdev.New(nvmllib),

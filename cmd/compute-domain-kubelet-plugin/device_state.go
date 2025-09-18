@@ -57,7 +57,7 @@ type DeviceState struct {
 
 func NewDeviceState(ctx context.Context, config *Config) (*DeviceState, error) {
 	containerDriverRoot := root(config.flags.containerDriverRoot)
-	nvdevlib, err := newMockDeviceLib(containerDriverRoot)
+	nvdevlib, err := newDeviceLib(containerDriverRoot)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create device library: %w", err)
 	}
@@ -71,7 +71,7 @@ func NewDeviceState(ctx context.Context, config *Config) (*DeviceState, error) {
 	klog.Infof("using devRoot=%v", devRoot)
 
 	hostDriverRoot := config.flags.hostDriverRoot
-	cdi, err := NewCDIMockHandler(
+	cdi, err := NewCDIHandler(
 		WithNvml(nvdevlib.nvmllib),
 		WithDeviceLib(nvdevlib),
 		WithDriverRoot(string(containerDriverRoot)),

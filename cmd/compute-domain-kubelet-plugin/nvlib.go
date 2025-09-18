@@ -1,3 +1,5 @@
+//go:build !mock
+
 /*
  * Copyright (c) 2021, NVIDIA CORPORATION.  All rights reserved.
  *
@@ -45,22 +47,6 @@ const (
 	nvidiaCapFabricImexMgmtPath      = "/proc/driver/nvidia/capabilities/fabric-imex-mgmt"
 	hostDevContainerPath             = "/host/dev"
 )
-
-type deviceLib struct {
-	nvdev.Interface
-	nvmllib           nvml.Interface
-	driverLibraryPath string
-	devRoot           string
-	nvidiaSMIPath     string
-}
-
-type nvcapDeviceInfo struct {
-	major  int
-	minor  int
-	mode   int
-	modify int
-	path   string
-}
 
 func newDeviceLib(driverRoot root) (*deviceLib, error) {
 	driverLibraryPath, err := driverRoot.getDriverLibraryPath()

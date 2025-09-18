@@ -1,3 +1,5 @@
+//go:build !mock
+
 /*
  * Copyright (c) 2022-2023, NVIDIA CORPORATION.  All rights reserved.
  *
@@ -45,14 +47,6 @@ const (
 
 	defaultCDIRoot = "/var/run/cdi"
 )
-
-type CDIHandler interface {
-	CreateStandardDeviceSpecFile(allocatable AllocatableDevices) error
-	CreateClaimSpecFile(claimUID string, preparedDevices PreparedDevices) error
-	DeleteClaimSpecFile(claimUID string) error
-	GetStandardDevice(device *AllocatableDevice) string
-	GetClaimDevice(claimUID string, device *AllocatableDevice, containerEdits *cdiapi.ContainerEdits) string
-}
 
 type cdiHandler struct {
 	logger            *logrus.Logger

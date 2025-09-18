@@ -1,0 +1,95 @@
+# a test using the volcano scheduler with reused compute domains.
+---
+apiVersion: resource.nvidia.com/v1beta1
+kind: ComputeDomain
+metadata:
+  name: compute-domain
+spec:
+  numNodes: 10
+  channel:
+    resourceClaimTemplate:
+      name: compute-domain-channel
+---
+apiVersion: batch.volcano.sh/v1alpha1
+kind: Job
+metadata:
+  name: gang-scheduling-job-1
+spec:
+  minAvailable: 10
+  schedulerName: volcano
+  plugins:
+    ssh: []
+    svc: []
+  queue: default
+  tasks:
+    - replicas: 10
+      name: gang-task
+      template:
+        metadata:
+          labels:
+            app: gang-app
+        spec:
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                    - gang-app
+                topologyKey: kubernetes.io/hostname
+          restartPolicy: Never
+          schedulerName: volcano
+          containers:
+          - image: public.ecr.aws/docker/library/bash
+            name: gang-container
+            command: ["bash", "-c", "echo 'hello!' && sleep 10"]
+            resources:
+              claims:
+              - name: imex-channel
+          resourceClaims:
+          - name: imex-channel
+            resourceClaimTemplateName: compute-domain-channel
+---
+apiVersion: batch.volcano.sh/v1alpha1
+kind: Job
+metadata:
+  name: gang-scheduling-job-2
+spec:
+  minAvailable: 10
+  schedulerName: volcano
+  plugins:
+    ssh: []
+    svc: []
+  queue: default
+  tasks:
+    - replicas: 10
+      name: gang-task
+      template:
+        metadata:
+          labels:
+            app: gang-app
+        spec:
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                    - gang-app
+                topologyKey: kubernetes.io/hostname
+          restartPolicy: Never
+          schedulerName: volcano
+          containers:
+          - image: public.ecr.aws/docker/library/bash
+            name: gang-container
+            command: ["bash", "-c", "echo 'hello!' && sleep 10"]
+            resources:
+              claims:
+              - name: imex-channel
+          resourceClaims:
+          - name: imex-channel
+            resourceClaimTemplateName: compute-domain-channel

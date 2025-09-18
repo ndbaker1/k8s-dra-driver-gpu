@@ -39,6 +39,16 @@ spec:
           labels:
             app: gang-app
         spec:
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                    - gang-app
+                topologyKey: kubernetes.io/hostname
           restartPolicy: Never
           schedulerName: volcano
           containers:
@@ -71,6 +81,16 @@ spec:
           labels:
             app: gang-app
         spec:
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                    - gang-app
+                topologyKey: kubernetes.io/hostname
           restartPolicy: Never
           schedulerName: volcano
           containers:
